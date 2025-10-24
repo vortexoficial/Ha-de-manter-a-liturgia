@@ -307,7 +307,7 @@ main {
 
 /* CARDS 1 E 2: Fundo Azul, Ícone Amarelo, Título Amarelo, Texto Branco */
 .colored-card {
-    background-color: #2a5298; 
+    background-color: #112b59; 
     color: white; 
 }
 
@@ -508,4 +508,5 @@ main {
     .event-card {
         margin-bottom: 20px;
     }
+
 }
