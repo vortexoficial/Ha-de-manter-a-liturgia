@@ -26,7 +26,7 @@ body {
     align-items: center;
     z-index: 9999;
     opacity: 1;
-    /* Duração da transição de saída (Fade Out) - 1.5s de suavidade */
+    /* Duração da transição para o fade out ser mais suave */
     transition: opacity 1.5s ease-in-out; 
 }
 
@@ -39,21 +39,10 @@ body {
 .loader-content {
     text-align: center;
     color: #2a5298;
-    /* NOVIDADE: Configura a transição para que todos os elementos internos tenham fade in/out suave */
-    opacity: 0;
+    opacity: 0; /* Inicia escondido para o fade in sutil */
     transform: translateY(20px);
     transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-    /* A animação abaixo será ativada pelo JS para o Fade In */
 }
-
-/* NOVIDADE: Keyframes para o Fade In do Loader Content (para ser ativado pelo JS) */
-@keyframes loaderFadeIn {
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
 
 .loader-icon {
     font-size: 4rem;
@@ -76,7 +65,7 @@ body {
     height: 100%;
     width: 0; 
     background-color: #f1c40f; 
-    /* CORRIGIDO: Tempo para 1.5s para carregamento mais rápido */
+    /* Tempo de animação da barra para 1.5s (carregamento rápido) */
     animation: fillLoader 1.5s ease-in-out forwards; 
 }
 
@@ -125,7 +114,6 @@ body {
     text-transform: uppercase;
     opacity: 0;
     transform: translateY(20px);
-    /* Aumenta a duração da animação para um fade in mais sutil */
     transition: opacity 1.5s ease-in-out, transform 1.5s ease-in-out;
 }
 
@@ -186,10 +174,12 @@ body {
     }
 }
 
-/* ------------------ SEÇÕES E BOTÕES ------------------ */
+/* ------------------ SEÇÕES E BOTÕES (CORREÇÃO DE ALINHAMENTO) ------------------ */
 main {
     padding: 40px 20px;
     max-width: 1200px;
+    margin: 0 auto;
+    text-align: center; 
 }
 
 .section {
@@ -213,13 +203,20 @@ main {
     background-color: #f1c40f;
     margin: 10px auto 0;
 }
+
+/* *** CORREÇÃO CHAVE: Alinhamento e Centralização do Texto da Missão *** */
 .mission-text {
     font-size: 1.1rem;
+    /* Transforma o elemento em bloco e define largura */
+    display: block; 
     max-width: 800px;
-    margin: 0 auto 30px;
-    text-align: center;
+    /* CORREÇÃO ROBUSTA: Centraliza o BLOCO de 800px na tela */
+    margin: 0 auto 30px auto; 
+    /* Garante que o texto DENTRO do bloco seja centralizado */
+    text-align: center; 
     color: #555;
 }
+
 .stats-box {
     display: flex;
     justify-content: center;
@@ -287,26 +284,30 @@ main {
 /* ------------------ ESTILOS DOS CARDS DE EVENTO ------------------ */
 .event-details {
     display: flex;
-    justify-content: space-around;
+    justify-content: center; /* Centraliza o bloco de cards no desktop */
     gap: 20px;
     flex-wrap: wrap;
     text-align: center;
+    margin-bottom: 40px; 
 }
 
 .event-card {
     padding: 30px;
     border-radius: 10px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-    flex: 1 1 300px;
+    /* Garante que o card tenha largura fixa e seja centralizado */
+    flex: 0 0 300px; 
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
+    min-height: 250px;
+    text-align: center;
 }
 
 /* CARDS 1 E 2: Fundo Azul, Ícone Amarelo, Título Amarelo, Texto Branco */
 .colored-card {
-    background-color: #0e2b5c; 
+    background-color: #2a5298; 
     color: white; 
 }
 
@@ -320,6 +321,7 @@ main {
 
 .colored-card p {
     color: white; 
+    padding: 0 5px; 
 }
 
 /* Título Geral do Card */
@@ -482,6 +484,13 @@ main {
         width: 80%;
     }
 
+    /* CORREÇÃO CHAVE MOBILE: Garante que os botões sejam blocos inteiros no mobile */
+    .cta-button {
+        display: block;
+        width: 90%; 
+        margin: 15px auto; 
+    }
+
     /* Outras regras mobile */
     .section-title {
         font-size: 2rem;
@@ -492,12 +501,6 @@ main {
         gap: 20px;
     }
 
-    .cta-button {
-        display: block;
-        width: 90%;
-        margin: 15px auto;
-    }
-
     .event-details {
         flex-direction: column;
     }
@@ -506,4 +509,3 @@ main {
         margin-bottom: 20px;
     }
 }
-
