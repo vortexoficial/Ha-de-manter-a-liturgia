@@ -1,0 +1,509 @@
+/* RESET E CONFIGURAÇÃO GLOBAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #f4f7f6;
+    color: #333;
+    line-height: 1.6;
+    overflow-x: hidden; 
+}
+
+/* ------------------ LOADER STYLES ------------------ */
+.loader-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #f4f7f6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 1;
+    /* Duração da transição de saída (Fade Out) - 1.5s de suavidade */
+    transition: opacity 1.5s ease-in-out; 
+}
+
+.loader-wrapper.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loader-content {
+    text-align: center;
+    color: #2a5298;
+    /* NOVIDADE: Configura a transição para que todos os elementos internos tenham fade in/out suave */
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    /* A animação abaixo será ativada pelo JS para o Fade In */
+}
+
+/* NOVIDADE: Keyframes para o Fade In do Loader Content (para ser ativado pelo JS) */
+@keyframes loaderFadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+.loader-icon {
+    font-size: 4rem;
+    color: #f1c40f;
+    margin-bottom: 15px;
+    animation: rotateAndPulse 1.5s infinite ease-in-out;
+}
+
+/* Estilos da Barra de Progresso do Loader */
+.loader-progress-bar {
+    width: 150px;
+    height: 4px;
+    background-color: #1e3c72; 
+    margin: 0 auto 10px auto; 
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.loader-progress-fill {
+    height: 100%;
+    width: 0; 
+    background-color: #f1c40f; 
+    /* CORRIGIDO: Tempo para 1.5s para carregamento mais rápido */
+    animation: fillLoader 1.5s ease-in-out forwards; 
+}
+
+@keyframes fillLoader {
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes rotateAndPulse {
+    0% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.1) rotate(5deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+/* ------------------ CABEÇALHO (HERO) - DESKTOP ------------------ */
+.hero {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: #fff;
+    padding: 100px 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+/* IMAGEM MOBILE (Escondida por padrão no desktop) */
+.mobile-image-overlay {
+    display: none; 
+}
+
+.logo-container {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+}
+
+/* AJUSTE: Altura de Linha (line-height) diminuída */
+.logo-text {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.1; 
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(20px);
+    /* Aumenta a duração da animação para um fade in mais sutil */
+    transition: opacity 1.5s ease-in-out, transform 1.5s ease-in-out;
+}
+
+.tagline {
+    font-size: 1.4rem;
+    font-weight: 300;
+    opacity: 0.8;
+    margin-bottom: 25px; 
+}
+
+/* ------------------ SETA PULSANTE (DESKTOP) ------------------ */
+.arrow-down-pulse {
+    font-size: 2.5rem;
+    color: #f1c40f; 
+    display: block;
+    margin: 10px auto 0 auto;
+    animation: bounce 2s infinite; 
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.arrow-down-pulse:hover {
+    transform: scale(1.1);
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-15px);
+    }
+    60% {
+        transform: translateY(-7px);
+    }
+}
+
+/* ------------------ BARRA DE PROGRESSO PERMANENTE (DEBAIXO DA LOGO) ------------------ */
+.progress-bar-container {
+    width: 250px; 
+    height: 6px; 
+    background-color: #1e3c72; 
+    margin: 25px auto 0 auto; 
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    width: 0; 
+    background-color: #f1c40f; 
+    animation: fillProgress 3s ease-out forwards;
+}
+
+@keyframes fillProgress {
+    to {
+        width: 100%; 
+    }
+}
+
+/* ------------------ SEÇÕES E BOTÕES ------------------ */
+main {
+    padding: 40px 20px;
+    max-width: 1200px;
+}
+
+.section {
+    padding: 60px 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1e3c72;
+    text-align: center;
+    margin-bottom: 40px;
+    position: relative;
+}
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background-color: #f1c40f;
+    margin: 10px auto 0;
+}
+.mission-text {
+    font-size: 1.1rem;
+    max-width: 800px;
+    margin: 0 auto 30px;
+    text-align: center;
+    color: #555;
+}
+.stats-box {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin-bottom: 50px;
+    text-align: center;
+}
+.stat-number {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #2a5298;
+    display: block;
+}
+.stat-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #777;
+}
+.cta-buttons {
+    text-align: center;
+    margin-top: 30px;
+}
+
+/* AÇÃO PRINCIPAL: REMOVE O TRAÇO DEBAIXO DO TEXTO DO BOTÃO */
+.cta-button {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 15px 30px;
+    margin: 10px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    
+    text-decoration: none; 
+    
+    display: inline-block; 
+}
+
+.cta-button i {
+    margin-right: 8px;
+}
+.primary {
+    background-color: #2a5298;
+    color: white;
+}
+.primary:hover {
+    background-color: #1e3c72;
+    transform: translateY(-3px);
+}
+.secondary {
+    background-color: white;
+    color: #2a5298;
+    border: 2px solid #2a5298;
+}
+.secondary:hover {
+    background-color: #f1f1f1;
+    transform: translateY(-3px);
+}
+
+/* ------------------ ESTILOS DOS CARDS DE EVENTO ------------------ */
+.event-details {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.event-card {
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    flex: 1 1 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* CARDS 1 E 2: Fundo Azul, Ícone Amarelo, Título Amarelo, Texto Branco */
+.colored-card {
+    background-color: #0e2b5c; 
+    color: white; 
+}
+
+.colored-card .card-icon-top {
+    color: #f1c40f; 
+}
+
+.colored-card h3 {
+    color: #f1c40f; 
+}
+
+.colored-card p {
+    color: white; 
+}
+
+/* Título Geral do Card */
+.event-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+}
+
+/* ÍCONES NO TOPO (Cards 1 e 2) */
+.card-icon-top {
+    font-size: 2.5rem;
+    color: #f1c40f; 
+    margin-bottom: 15px;
+    transition: transform 0.3s ease;
+}
+
+.card-icon-top:hover {
+    transform: scale(1.1);
+}
+
+
+/* CARD 3: DATA */
+.date-card {
+    background-color: #f1c40f; 
+    color: #1e3c72; 
+    padding-bottom: 20px; 
+}
+
+.date-card h3 {
+    color: #1e3c72; 
+}
+
+/* Ícone na parte INFERIOR (Apenas Card 3 - Data) */
+.card-icon-bottom {
+    font-size: 2.5rem;
+    color: #1e3c72; 
+    margin-top: 15px;
+    transition: transform 0.3s ease;
+}
+
+.card-icon-bottom:hover {
+    transform: scale(1.1);
+}
+
+.date-card span {
+    font-size: 2rem;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.activity-list {
+    font-style: italic;
+    font-size: 1rem;
+}
+
+/* ------------------ RODAPÉ (FOOTER) ------------------ */
+.footer-bar {
+    background-color: #1e3c72;
+    color: white;
+    text-align: center;
+    padding: 15px 20px;
+    font-size: 0.9rem;
+    margin-top: 40px;
+}
+
+.footer-link {
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    display: block;
+}
+
+.footer-link:hover {
+    color: #f1c40f;
+}
+
+.footer-link .fab {
+    margin-left: 5px;
+}
+
+/* ------------------ ANIMAÇÕES GERAIS ------------------ */
+@keyframes fadeInSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+.primary {
+    animation: pulse 2s infinite ease-in-out;
+}
+
+/* ------------------ MEDIA QUERIES para Responsividade (Mobile) ------------------ */
+@media (max-width: 768px) {
+    
+    .hero {
+        padding: 0; 
+        background: none; 
+        height: 500px; 
+        display: flex; 
+        align-items: flex-end; 
+        justify-content: center;
+    }
+
+    /* IMAGEM MOBILE: Configuração de exibição no mobile */
+    .mobile-image-overlay {
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .mobile-image-overlay img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.8; 
+        object-position: 50% 20%; 
+    }
+    
+    /* Posicionamento do container de texto no mobile */
+    .logo-container {
+        position: relative; 
+        width: 100%; 
+        padding: 0 20px 20px 20px; 
+        margin: 0;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
+        color: white; 
+        z-index: 20; 
+    }
+
+    .logo-text {
+        font-size: 2rem; 
+        line-height: 1.1;
+    }
+
+    .tagline {
+        font-size: 1rem;
+    }
+    
+    /* Esconde a seta pulsante no mobile */
+    .arrow-down-pulse {
+        display: none; 
+    }
+    
+    /* Adapta a barra de progresso no mobile */
+    .progress-bar-container {
+        width: 80%;
+    }
+
+    /* Outras regras mobile */
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .stats-box {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .cta-button {
+        display: block;
+        width: 90%;
+        margin: 15px auto;
+    }
+
+    .event-details {
+        flex-direction: column;
+    }
+
+    .event-card {
+        margin-bottom: 20px;
+    }
+}
+
